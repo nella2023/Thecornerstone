@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCMI — Cornerstone Mentorship Initiative · University Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1B3A;
+  --navy-mid: #132244;
+  --navy-light: #1E3060;
+  --gold: #C9A84C;
+  --gold-light: #E5C97A;
+  --gold-pale: #FBF5E6;
+  --cream: #FAF8F4;
+  --slate: #4A5568;
+  --slate-light: #718096;
+  --border: #E2E8F0;
+  --border-gold: rgba(201,168,76,0.3);
+  --white: #FFFFFF;
+  --success: #2F855A;
+  --success-bg: #F0FFF4;
+  --danger: #C53030;
+  --danger-bg: #FFF5F5;
+  --info: #2B6CB0;
+  --info-bg: #EBF8FF;
+  --warn: #C05621;
+  --warn-bg: #FFFAF0;
+  --shadow-sm: 0 1px 3px rgba(11,27,58,0.08);
+  --shadow-md: 0 4px 16px rgba(11,27,58,0.10);
+  --shadow-lg: 0 8px 32px rgba(11,27,58,0.14);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--font-sans); background: var(--cream); color: var(--navy); }
+body { overflow-x: hidden; }
+
+/* ─── VIEWS ─── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ═══════════════════════════════════════════
+   LANDING PAGE
+═══════════════════════════════════════════ */
+#view-landing { min-height: 100vh; background: var(--cream); }
+
+/* Nav */
+.land-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(11,27,58,0.97); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 68px;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+.land-nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.land-nav-logo .crest {
+  width: 38px; height: 38px; background: var(--gold);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-weight: 700; color: var(--navy); font-size: 16px;
+}
+.land-nav-logo span { font-family: var(--font-serif); color: white; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }
+.land-nav-links { display: flex; gap: 32px; }
+.land-nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+.land-nav-links a:hover { color: var(--gold-light); }
+.land-nav-actions { display: flex; gap: 10px; }
+.btn-ghost { background: transparent; border: 1px solid rgba(201,168,76,0.5); color: var(--gold-light); padding: 8px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); transition: all 0.2s; }
+.btn-ghost:hover { background: rgba(201,168,76,0.12); border-color: var(--gold); }
+.btn-gold { background: var(--gold); border: none; color: var(--navy); padding: 8px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font-sans); transition: all 0.2s; }
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* Hero */
+.land-hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #0F2952 100%);
+  padding: 100px 5% 60px; position: relative; overflow: hidden;
+}
+.land-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(201,168,76,0.06)' stroke-width='0.5'%3E%3Cpath d='M30 0v60M0 30h60'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; max-width: 620px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light); padding: 6px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-badge::before { content: '✦'; font-size: 10px; }
+.hero-title { font-family: var(--font-serif); font-size: clamp(36px,5vw,60px); line-height: 1.1; color: white; margin-bottom: 20px; }
+.hero-title span { color: var(--gold-light); }
+.hero-sub { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 36px; max-width: 520px; }
+.hero-verse { border-left: 2px solid var(--gold); padding-left: 16px; margin-bottom: 40px; color: rgba(255,255,255,0.5); font-style: italic; font-size: 14px; line-height: 1.6; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary { background: var(--gold); color: var(--navy); padding: 14px 32px; border-radius: 8px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; font-family: var(--font-sans); transition: all 0.2s; }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+.btn-outline { background: transparent; color: white; padding: 14px 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); font-size: 15px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); transition: all 0.2s; }
+.btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); }
+
+/* Hero stats */
+.hero-stats {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 340px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius); padding: 24px 20px; text-align: center;
+  backdrop-filter: blur(8px); transition: all 0.3s;
+}
+.hero-stat:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+.hero-stat-n { font-family: var(--font-serif); font-size: 36px; color: var(--gold-light); font-weight: 700; }
+.hero-stat-l { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+/* Sections */
+.land-section { padding: 80px 5%; }
+.section-label { text-transform: uppercase; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 12px; }
+.section-title { font-family: var(--font-serif); font-size: clamp(28px,4vw,42px); color: var(--navy); line-height: 1.2; margin-bottom: 16px; }
+.section-sub { font-size: 16px; color: var(--slate); line-height: 1.7; max-width: 540px; }
+
+/* Portals */
+.portals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+.portal-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 32px; text-decoration: none; color: inherit;
+  transition: all 0.3s; cursor: pointer; display: block;
+}
+.portal-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--gold); }
+.portal-icon {
+  width: 52px; height: 52px; border-radius: var(--radius-sm); display: flex;
+  align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px;
+}
+.portal-card h3 { font-family: var(--font-serif); font-size: 20px; margin-bottom: 8px; }
+.portal-card p { font-size: 14px; color: var(--slate); line-height: 1.6; }
+.portal-arrow { margin-top: 20px; color: var(--gold); font-size: 20px; }
+
+/* Courses */
+.land-section-alt { background: var(--navy); padding: 80px 5%; }
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
+.course-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.15);
+  border-radius: var(--radius); padding: 24px; color: white;
+  transition: all 0.3s;
+}
+.course-card:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.4); transform: translateY(-2px); }
+.course-level { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; }
+.course-title { font-family: var(--font-serif); font-size: 17px; color: white; margin-bottom: 8px; }
+.course-meta { font-size: 13px; color: rgba(255,255,255,0.45); }
+.course-price { margin-top: 16px; font-size: 18px; font-weight: 600; color: var(--gold-light); }
+
+/* Team */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px; }
+.team-card { text-align: center; }
+.team-avatar {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 28px; font-weight: 700;
+  background: var(--navy); color: var(--gold-light); border: 3px solid var(--gold);
+}
+.team-name { font-family: var(--font-serif); font-size: 18px; margin-bottom: 4px; }
+.team-role { font-size: 13px; color: var(--slate); }
+
+/* Footer */
+.land-footer {
+  background: var(--navy); color: rgba(255,255,255,0.5);
+  padding: 48px 5%; text-align: center; font-size: 14px;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.land-footer .footer-logo { font-family: var(--font-serif); color: var(--gold-light); font-size: 20px; margin-bottom: 12px; }
+.land-footer p { line-height: 1.8; }
+
+/* ═══════════════════════════════════════════
+   LOGIN PAGE
+═══════════════════════════════════════════ */
+#view-login {
+  min-height: 100vh; display: flex;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+}
+.login-left {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 60px; position: relative; overflow: hidden;
+}
+.login-left::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(201,168,76,0.07)' stroke-width='0.5'%3E%3Crect x='10' y='10' width='60' height='60' rx='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+.login-brand { position: relative; max-width: 400px; }
+.login-brand-crest {
+  width: 72px; height: 72px; border-radius: 50%; background: rgba(201,168,76,0.15);
+  border: 2px solid rgba(201,168,76,0.4); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 28px; color: var(--gold-light); font-weight: 700;
+  margin-bottom: 28px;
+}
+.login-brand h1 { font-family: var(--font-serif); font-size: 38px; color: white; line-height: 1.15; margin-bottom: 16px; }
+.login-brand h1 span { color: var(--gold-light); }
+.login-brand p { color: rgba(255,255,255,0.55); font-size: 15px; line-height: 1.7; margin-bottom: 40px; }
+.login-verse { border-left: 2px solid rgba(201,168,76,0.4); padding-left: 16px; font-style: italic; font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+.login-right {
+  width: 440px; min-height: 100vh; background: white; display: flex;
+  align-items: center; justify-content: center; padding: 60px 48px;
+}
+.login-box { width: 100%; }
+.login-box h2 { font-family: var(--font-serif); font-size: 28px; color: var(--navy); margin-bottom: 6px; }
+.login-box .login-sub { font-size: 14px; color: var(--slate); margin-bottom: 36px; }
+.role-tabs { display: flex; gap: 4px; background: var(--cream); border-radius: 8px; padding: 4px; margin-bottom: 28px; }
+.role-tab { flex: 1; padding: 8px; border: none; background: transparent; cursor: pointer; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--slate); font-family: var(--font-sans); transition: all 0.2s; }
+.role-tab.active { background: white; color: var(--navy); box-shadow: var(--shadow-sm); font-weight: 600; }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; letter-spacing: 0.01em; }
+.form-input {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-sans);
+  color: var(--navy); background: white; transition: all 0.2s; outline: none;
+}
+.form-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+.form-input::placeholder { color: #aaa; }
+.login-submit {
+  width: 100%; padding: 13px; background: var(--navy); color: white;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-sans); transition: all 0.2s; margin-top: 8px;
+}
+.login-submit:hover { background: var(--navy-light); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.login-demo { margin-top: 16px; padding: 12px; background: var(--gold-pale); border: 1px solid var(--border-gold); border-radius: 8px; font-size: 13px; color: var(--slate); }
+.login-demo strong { color: var(--navy); }
+.login-err { color: var(--danger); font-size: 13px; margin-top: 8px; display: none; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-light); text-decoration: none; font-size: 14px; margin-bottom: 40px; cursor: pointer; }
+.back-link:hover { opacity: 0.8; }
+
+/* ═══════════════════════════════════════════
+   APP SHELL (post-login)
+═══════════════════════════════════════════ */
+#view-app { display: none; height: 100vh; }
+#view-app.active { display: flex; }
+
+.app-sidebar {
+  width: var(--sidebar-w); min-height: 100vh; background: var(--navy);
+  display: flex; flex-direction: column; flex-shrink: 0;
+  border-right: 1px solid rgba(201,168,76,0.1); overflow-y: auto;
+  transition: width 0.3s;
+}
+.sidebar-logo {
+  padding: 22px 20px 18px; display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.sidebar-crest {
+  width: 36px; height: 36px; border-radius: 50%; background: rgba(201,168,76,0.15);
+  border: 1.5px solid rgba(201,168,76,0.4); display: flex; align-items: center;
+  justify-content: center; font-family: var(--font-serif); font-size: 15px;
+  color: var(--gold-light); font-weight: 700; flex-shrink: 0;
+}
+.sidebar-brand { font-family: var(--font-serif); font-size: 14px; color: white; line-height: 1.3; }
+.sidebar-brand small { display: block; font-family: var(--font-sans); font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; margin-top: 2px; }
+
+.sidebar-user {
+  margin: 16px 12px; padding: 12px; background: rgba(255,255,255,0.05);
+  border-radius: 10px; border: 1px solid rgba(201,168,76,0.12); display: flex; align-items: center; gap: 10px;
+}
+.sidebar-avatar {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; color: var(--navy); flex-shrink: 0;
+}
+.sidebar-user-info { min-width: 0; }
+.sidebar-user-name { font-size: 13px; font-weight: 600; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebar-user-role { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.sidebar-nav { padding: 12px 0; flex: 1; }
+.sidebar-section-label { padding: 12px 20px 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 20px;
+  color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13.5px;
+  font-weight: 500; cursor: pointer; transition: all 0.2s; border: none;
+  background: transparent; width: 100%; text-align: left; font-family: var(--font-sans);
+  border-radius: 0; position: relative;
+}
+.nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+.nav-item.active { color: var(--gold-light); background: rgba(201,168,76,0.1); }
+.nav-item.active::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--gold); border-radius: 0 2px 2px 0; }
+.nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 100px; }
+
+.sidebar-bottom { padding: 16px 12px; border-top: 1px solid rgba(201,168,76,0.1); }
+
+/* Main content */
+.app-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.app-topbar {
+  height: 64px; background: white; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 28px; gap: 16px; flex-shrink: 0;
+}
+.topbar-title { font-family: var(--font-serif); font-size: 20px; color: var(--navy); font-weight: 600; flex: 1; }
+.topbar-search {
+  display: flex; align-items: center; gap: 8px; background: var(--cream);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px;
+  width: 240px;
+}
+.topbar-search input { border: none; background: transparent; font-size: 13px; color: var(--navy); outline: none; font-family: var(--font-sans); flex: 1; }
+.topbar-search span { font-size: 16px; color: var(--slate-light); }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.topbar-btn {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+  background: white; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; transition: all 0.2s; position: relative;
+}
+.topbar-btn:hover { background: var(--cream); border-color: var(--gold); }
+.notif-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; background: var(--danger); border-radius: 50%; border: 1.5px solid white; }
+.topbar-avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; color: var(--navy); cursor: pointer;
+}
+
+.app-content { flex: 1; overflow-y: auto; padding: 28px; }
+
+/* Page sections */
+.page { display: none; }
+.page.active { display: block; }
+
+/* Stats cards */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.stat-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 22px; transition: all 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.stat-icon { width: 42px; height: 42px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.stat-trend { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 100px; }
+.stat-trend.up { color: var(--success); background: var(--success-bg); }
+.stat-trend.down { color: var(--danger); background: var(--danger-bg); }
+.stat-value { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.stat-label { font-size: 13px; color: var(--slate); }
+
+/* Cards */
+.card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 20px;
+}
+.card-header {
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-title { font-family: var(--font-serif); font-size: 17px; color: var(--navy); font-weight: 600; }
+.card-action { font-size: 13px; color: var(--gold); font-weight: 500; cursor: pointer; border: none; background: none; font-family: var(--font-sans); }
+.card-action:hover { opacity: 0.7; }
+.card-body { padding: 22px; }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); background: var(--cream); border-bottom: 1px solid var(--border); }
+.data-table td { padding: 13px 14px; border-bottom: 1px solid var(--border); color: var(--navy); vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: #fafafa; }
+.data-table tbody tr { transition: background 0.15s; }
+
+/* Badges */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-gold { background: var(--gold-pale); color: #7A5E10; border: 1px solid var(--border-gold); }
+
+/* Buttons */
+.btn-sm {
+  padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-sans); transition: all 0.2s; border: none;
+}
+.btn-navy { background: var(--navy); color: white; }
+.btn-navy:hover { background: var(--navy-light); }
+.btn-danger-sm { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(197,48,48,0.2); }
+.btn-danger-sm:hover { background: var(--danger); color: white; }
+.btn-success-sm { background: var(--success-bg); color: var(--success); border: 1px solid rgba(47,133,90,0.2); }
+.btn-success-sm:hover { background: var(--success); color: white; }
+.btn-gold-sm { background: var(--gold-pale); color: #7A5E10; border: 1px solid var(--border-gold); }
+.btn-gold-sm:hover { background: var(--gold); color: var(--navy); }
+
+/* Forms in app */
+.app-form-group { margin-bottom: 16px; }
+.app-form-label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.app-form-input, .app-form-select, .app-form-textarea {
+  width: 100%; padding: 10px 13px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 14px; font-family: var(--font-sans);
+  color: var(--navy); background: white; transition: all 0.2s; outline: none;
+}
+.app-form-input:focus, .app-form-select:focus, .app-form-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+.app-form-textarea { resize: vertical; min-height: 90px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-actions { display: flex; gap: 10px; margin-top: 20px; }
+.btn-submit {
+  padding: 10px 24px; background: var(--navy); color: white;
+  border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-sans); transition: all 0.2s;
+}
+.btn-submit:hover { background: var(--navy-light); }
+.btn-cancel {
+  padding: 10px 20px; background: transparent; color: var(--slate);
+  border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px;
+  cursor: pointer; font-family: var(--font-sans); transition: all 0.2s;
+}
+.btn-cancel:hover { border-color: var(--slate); }
+
+/* Upload area */
+.upload-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 36px; text-align: center; cursor: pointer; transition: all 0.2s;
+  background: var(--cream);
+}
+.upload-zone:hover { border-color: var(--gold); background: var(--gold-pale); }
+.upload-icon { font-size: 36px; margin-bottom: 12px; }
+.upload-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.upload-sub { font-size: 13px; color: var(--slate); }
+.upload-zone input[type=file] { display: none; }
+
+/* Announcements */
+.announce-item {
+  padding: 16px 0; border-bottom: 1px solid var(--border); display: flex; gap: 14px;
+}
+.announce-item:last-child { border-bottom: none; }
+.announce-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.announce-content {}
+.announce-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.announce-body { font-size: 13px; color: var(--slate); line-height: 1.6; margin-bottom: 6px; }
+.announce-meta { font-size: 11px; color: var(--slate-light); }
+
+/* Progress bars */
+.progress-bar { background: var(--border); border-radius: 100px; height: 6px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 100px; background: var(--gold); transition: width 0.5s; }
+
+/* Chat */
+.chat-container { display: flex; gap: 0; height: 500px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.chat-list { width: 280px; border-right: 1px solid var(--border); overflow-y: auto; flex-shrink: 0; }
+.chat-list-header { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--navy); }
+.chat-contact { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; transition: background 0.15s; border-bottom: 1px solid var(--border); }
+.chat-contact:hover { background: var(--cream); }
+.chat-contact.active { background: var(--gold-pale); border-left: 3px solid var(--gold); }
+.chat-contact-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.chat-contact-info { min-width: 0; flex: 1; }
+.chat-contact-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+.chat-contact-last { font-size: 11px; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-contact-time { font-size: 11px; color: var(--slate-light); flex-shrink: 0; }
+.chat-main { flex: 1; display: flex; flex-direction: column; }
+.chat-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.chat-header-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--cream); }
+.msg { max-width: 70%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+.msg-incoming { background: white; color: var(--navy); border: 1px solid var(--border); align-self: flex-start; border-radius: 4px 12px 12px 12px; }
+.msg-outgoing { background: var(--navy); color: white; align-self: flex-end; border-radius: 12px 4px 12px 12px; }
+.msg-time { font-size: 10px; opacity: 0.5; margin-top: 4px; }
+.chat-input-row { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+.chat-input { flex: 1; padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; font-family: var(--font-sans); outline: none; }
+.chat-input:focus { border-color: var(--gold); }
+.chat-send { padding: 8px 16px; background: var(--navy); color: white; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; font-family: var(--font-sans); font-weight: 600; }
+
+/* GPA calc */
+.gpa-display {
+  text-align: center; padding: 24px; background: var(--navy);
+  border-radius: var(--radius); color: white; margin-bottom: 20px;
+}
+.gpa-value { font-family: var(--font-serif); font-size: 56px; color: var(--gold-light); }
+.gpa-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.gpa-class { font-size: 15px; color: var(--gold-light); margin-top: 8px; font-weight: 600; }
+
+/* Grades table */
+.grade-letter { font-weight: 700; font-size: 15px; }
+.grade-a { color: var(--success); }
+.grade-b { color: var(--info); }
+.grade-c { color: var(--warn); }
+.grade-f { color: var(--danger); }
+
+/* Page header */
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+.page-header-left h2 { font-family: var(--font-serif); font-size: 26px; color: var(--navy); }
+.page-header-left p { font-size: 13px; color: var(--slate); margin-top: 4px; }
+
+/* Welcome card */
+.welcome-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: var(--radius-lg); padding: 28px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; position: relative; overflow: hidden;
+}
+.welcome-card::before {
+  content: ''; position: absolute; right: -40px; top: -40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(201,168,76,0.08);
+}
+.welcome-left h2 { font-family: var(--font-serif); font-size: 24px; color: white; margin-bottom: 6px; }
+.welcome-left p { font-size: 14px; color: rgba(255,255,255,0.55); }
+.welcome-verse { font-style: italic; font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 8px; }
+.welcome-badge { font-family: var(--font-serif); font-size: 48px; color: rgba(201,168,76,0.25); }
+
+/* Tabs */
+.tab-nav { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
+.tab-btn { padding: 10px 20px; border: none; background: none; font-size: 14px; font-weight: 500; color: var(--slate); cursor: pointer; font-family: var(--font-sans); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Events */
+.event-card { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+.event-date { text-align: center; min-width: 52px; background: var(--navy); color: white; border-radius: 8px; padding: 8px; }
+.event-date .eday { font-family: var(--font-serif); font-size: 24px; font-weight: 700; line-height: 1; }
+.event-date .emon { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-light); }
+.event-info h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.event-info p { font-size: 13px; color: var(--slate); }
+.event-info .event-meta { font-size: 11px; color: var(--slate-light); margin-top: 4px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-stats { display: none; }
+  .hero-content { max-width: 100%; }
+  .login-left { display: none; }
+  .login-right { width: 100%; }
+  .app-sidebar { width: 60px; }
+  .sidebar-brand, .nav-item span, .sidebar-user-info, .sidebar-section-label, .nav-badge { display: none; }
+  .sidebar-user { justify-content: center; }
+  .nav-item { justify-content: center; padding: 12px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .land-nav-links { display: none; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Notifications panel */
+.notif-panel {
+  position: fixed; top: 64px; right: 16px; width: 320px;
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); z-index: 200; display: none;
+}
+.notif-panel.open { display: block; }
+.notif-header { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; }
+.notif-item { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; }
+.notif-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.notif-text { font-size: 13px; color: var(--navy); }
+.notif-time { font-size: 11px; color: var(--slate-light); margin-top: 3px; }
+
+/* Course cards in app */
+.course-app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.course-app-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.2s; }
+.course-app-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.course-app-banner { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.course-app-body { padding: 16px; }
+.course-app-title { font-family: var(--font-serif); font-size: 16px; margin-bottom: 6px; color: var(--navy); }
+.course-app-meta { font-size: 12px; color: var(--slate); margin-bottom: 10px; }
+.course-app-progress { margin-bottom: 12px; }
+.course-app-progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--slate); margin-bottom: 4px; }
+.course-app-actions { display: flex; gap: 6px; }
+
+/* Exam card */
+.exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.exam-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.exam-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.exam-title { font-family: var(--font-serif); font-size: 16px; color: var(--navy); }
+.exam-info { font-size: 13px; color: var(--slate); line-height: 1.8; }
+.exam-info span { color: var(--navy); font-weight: 500; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 300; display: none; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border-radius: var(--radius-lg); width: 90%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.modal-title { font-family: var(--font-serif); font-size: 20px; color: var(--navy); }
+.modal-close { border: none; background: none; font-size: 20px; cursor: pointer; color: var(--slate); }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 500;
+  background: var(--navy); color: white; padding: 12px 20px;
+  border-radius: 10px; font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow-lg); border-left: 4px solid var(--gold);
+  transform: translateY(80px); opacity: 0; transition: all 0.3s;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ═══════ LANDING PAGE ═══════ -->
+<div id="view-landing" class="view active">
+  <nav class="land-nav">
+    <a class="land-nav-logo" href="#">
+      <div class="crest">✦</div>
+      <span>TCMI</span>
+    </a>
+    <div class="land-nav-links">
+      <a href="#">About</a>
+      <a href="#">Courses</a>
+      <a href="#">Platform</a>
+      <a href="#">Events</a>
+      <a href="#">Team</a>
+    </div>
+    <div class="land-nav-actions">
+      <button class="btn-ghost" onclick="showLogin()">Log In</button>
+      <button class="btn-gold" onclick="showLogin()">Apply Now</button>
+    </div>
+  </nav>
+
+  <section class="land-hero">
+    <div class="hero-content">
+      <div class="hero-badge">Now Enrolling · 2026 Cohort Open</div>
+      <h1 class="hero-title">The Cornerstone<br><span>Mentorship Initiative</span></h1>
+      <p class="hero-sub">Building Stronger Faith · One Life at a Time. A Christ-centered mentorship programme designed to help young people grow deeper in their faith and navigate life's challenges.</p>
+      <blockquote class="hero-verse">"Built on the foundation of the apostles and prophets, Jesus Christ himself being the chief cornerstone." — Ephesians 2:20</blockquote>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showLogin()">Join the Initiative</button>
+        <button class="btn-outline" onclick="document.getElementById('courses-section').scrollIntoView({behavior:'smooth'})">Explore Courses</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-n">250+</div><div class="hero-stat-l">Youth Enrolled</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">80+</div><div class="hero-stat-l">Trained Mentors</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">12</div><div class="hero-stat-l">Partner Churches</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">96%</div><div class="hero-stat-l">Satisfaction Rate</div></div>
+    </div>
+  </section>
+
+  <!-- Portals Section -->
+  <section class="land-section">
+    <div class="section-label">Platform Portals</div>
+    <h2 class="section-title">Everything You Need<br>In One Place</h2>
+    <p class="section-sub">Access your personalised dashboard, courses, assignments, and mentorship tools through our unified management system.</p>
+    <div class="portals-grid">
+      <div class="portal-card" onclick="showLogin()">
+        <div class="portal-icon" style="background:#EBF8FF">📚</div>
+        <h3>Student Portal</h3>
+        <p>Access courses, submit assignments, view grades, track your GPA, and connect with your mentor and peers.</p>
+        <div class="portal-arrow">→</div>
+      </div>
+      <div class="portal-card" onclick="showLogin()">
+        <div class="portal-icon" style="background:#F0FFF4">🎓</div>
+        <h3>Faculty Portal</h3>
+        <p>Manage your courses, upload lessons, create assignments and exams, and track student progress with analytics.</p>
+        <div class="portal-arrow">→</div>
+      </div>
+      <div class="portal-card" onclick="showLogin()">
+        <div class="portal-icon" style="background:#FBF5E6">⚙️</div>
+        <h3>Admin Dashboard</h3>
+        <p>Full institutional oversight with user management, analytics, announcements, and system configuration.</p>
+        <div class="portal-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="land-section-alt" id="courses-section">
+    <div class="section-label" style="color:var(--gold-light)">Cornerstone Academy</div>
+    <h2 class="section-title" style="color:white">Our Courses</h2>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-level">Beginner · Youth Track</div>
+        <div class="course-title">🌱 Rooted: Foundations of Faith</div>
+        <div class="course-meta">📚 6 Modules · ⏱ 3 hrs · 👤 Ages 13–18</div>
+        <div class="course-price">Free</div>
+      </div>
+      <div class="course-card">
+        <div class="course-level">Intermediate · Youth Track</div>
+        <div class="course-title">🙏 Walking with God: Disciplines of the Spirit</div>
+        <div class="course-meta">📚 8 Modules · ⏱ 5 hrs · 👤 Ages 15–25</div>
+        <div class="course-price">$19.99</div>
+      </div>
+      <div class="course-card">
+        <div class="course-level">Mentor Track</div>
+        <div class="course-title">🤝 The Mentorship Mandate</div>
+        <div class="course-meta">📚 10 Modules · ⏱ 7 hrs · 👤 Mentors Only</div>
+        <div class="course-price">$24.99</div>
+      </div>
+      <div class="course-card">
+        <div class="course-level">Advanced · Leadership</div>
+        <div class="course-title">👑 Kingdom Leadership: Serving from Strength</div>
+        <div class="course-meta">📚 12 Modules · ⏱ 9 hrs · 👤 Ages 18–25</div>
+        <div class="course-price">$34.99</div>
+      </div>
+      <div class="course-card">
+        <div class="course-level">Intermediate · Identity</div>
+        <div class="course-title">🆔 Identity in Christ: Who You Really Are</div>
+        <div class="course-meta">📚 7 Modules · ⏱ 4 hrs · 👤 Ages 13–25</div>
+        <div class="course-price">$14.99</div>
+      </div>
+      <div class="course-card">
+        <div class="course-level">Advanced · Mentor Track</div>
+        <div class="course-title">📖 Deep Discipleship: Mentoring Through Crisis</div>
+        <div class="course-meta">📚 9 Modules · ⏱ 6 hrs · 👤 Experienced Mentors</div>
+        <div class="course-price">$29.99</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="land-section">
+    <div class="section-label">Our People</div>
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">DO</div>
+        <div class="team-name">Pastor David Osei</div>
+        <div class="team-role">Founder & Director</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">GM</div>
+        <div class="team-name">Grace Mensah</div>
+        <div class="team-role">Programme Coordinator</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">JB</div>
+        <div class="team-name">Elder James Boateng</div>
+        <div class="team-role">Mentor Lead & Trainer</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">RA</div>
+        <div class="team-name">Sister Rachel Adu</div>
+        <div class="team-role">Youth Outreach Lead</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="land-footer">
+    <div class="footer-logo">✦ The Cornerstone Mentorship Initiative</div>
+    <p>Est. 2021 · Christ-Centered Mentorship · Building Stronger Faith, One Life at a Time</p>
+    <p style="margin-top:8px">📞 +1 (000) 000-0000 · ✉ info@cornerstonemi.org</p>
+    <p style="margin-top:16px;font-size:12px;opacity:0.4">© 2026 TCMI. All rights reserved. Built on the chief cornerstone — Ephesians 2:20</p>
+  </footer>
+</div>
+
+<!-- ═══════ LOGIN PAGE ═══════ -->
+<div id="view-login" class="view">
+  <div style="min-height:100vh;display:flex;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%)">
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="login-brand-crest">✦</div>
+        <h1>The Cornerstone<br><span>Mentorship<br>Initiative</span></h1>
+        <p>A Christ-centered digital platform serving youth, mentors, and institutional leaders across the body of Christ.</p>
+        <div class="login-verse">"Built on the foundation of the apostles and prophets, Jesus Christ himself being the chief cornerstone." — Ephesians 2:20</div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-box">
+        <a class="back-link" onclick="showLanding()">← Back to Homepage</a>
+        <h2>Welcome Back</h2>
+        <p class="login-sub">Sign in to access your portal</p>
+        <div class="role-tabs">
+          <button class="role-tab active" onclick="setRole('student',this)">Student</button>
+          <button class="role-tab" onclick="setRole('faculty',this)">Faculty</button>
+          <button class="role-tab" onclick="setRole('admin',this)">Admin</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="login-email" type="email" placeholder="you@cornerstonemi.org">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="login-pass" type="password" placeholder="Enter your password">
+        </div>
+        <div class="login-err" id="login-err">Invalid credentials. Please try again.</div>
+        <button class="login-submit" onclick="doLogin()">Sign In</button>
+        <div class="login-demo">
+          <strong>Demo Admin:</strong> bowyah26@gmail.com / admin@tcmi<br>
+          <strong>Demo Student:</strong> student@tcmi.org / student123<br>
+          <strong>Demo Faculty:</strong> faculty@tcmi.org / faculty123
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ APP SHELL ═══════ -->
+<div id="view-app" class="view">
+  <!-- Sidebar -->
+  <nav class="app-sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-crest">✦</div>
+      <div class="sidebar-brand">TCMI<small>Management System</small></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sb-avatar">A</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sb-name">User</div>
+        <div class="sidebar-user-role" id="sb-role">Admin</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item" onclick="doLogout()" style="color:rgba(255,100,100,0.7)">
+        <span class="nav-icon">🚪</span><span>Sign Out</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input placeholder="Search courses, students, announcements…">
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="toggleNotif()">🔔<div class="notif-dot"></div></button>
+        <button class="topbar-btn">❓</button>
+        <div class="topbar-avatar" id="topbar-avatar" onclick="doLogout()">A</div>
+      </div>
+    </header>
+
+    <div class="app-content">
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="welcome-card">
+          <div class="welcome-left">
+            <h2 id="welcome-msg">Welcome back, Admin!</h2>
+            <p id="welcome-sub">Here's what's happening at TCMI today.</p>
+            <div class="welcome-verse">"The joy of the Lord is your strength." — Nehemiah 8:10</div>
+          </div>
+          <div class="welcome-badge">✦</div>
+        </div>
+        <div class="stats-grid" id="dash-stats"></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Activity</div>
+              <button class="card-action">View All</button>
+            </div>
+            <div class="card-body" style="padding:0">
+              <table class="data-table">
+                <thead><tr><th>User</th><th>Action</th><th>Course</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody id="dash-activity"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Quick Actions</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:10px" id="quick-actions"></div>
+          </div>
+        </div>
+        <div style="margin-top:20px" class="card">
+          <div class="card-header"><div class="card-title">Upcoming Events</div><button class="card-action" onclick="navTo('announcements')">View Board</button></div>
+          <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px" id="dash-events"></div>
+        </div>
+      </div>
+
+      <!-- STUDENTS PAGE -->
+      <div class="page" id="page-students">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Student Management</h2><p>Manage enrolled students and their academic records</p></div>
+          <button class="btn-submit" onclick="openModal('modal-add-student')">+ Add Student</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">All Students <span class="badge badge-info" style="margin-left:8px;font-size:12px">12 Enrolled</span></div>
+            <input class="app-form-input" style="width:220px" placeholder="Search students…">
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>ID</th><th>Courses</th><th>GPA</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="students-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FACULTY PAGE -->
+      <div class="page" id="page-faculty">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Faculty & Mentors</h2><p>Manage instructors, mentors and their assignments</p></div>
+          <button class="btn-submit" onclick="openModal('modal-add-faculty')">+ Add Faculty</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Faculty Directory</div></div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Role</th><th>Courses</th><th>Students</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="faculty-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSES PAGE -->
+      <div class="page" id="page-courses">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Course Management</h2><p>Create, manage and track all courses</p></div>
+          <button class="btn-submit" onclick="openModal('modal-add-course')">+ New Course</button>
+        </div>
+        <div class="course-app-grid" id="courses-grid"></div>
+      </div>
+
+      <!-- LESSONS PAGE -->
+      <div class="page" id="page-lessons">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Lesson Upload System</h2><p>Upload and manage course lesson materials</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Upload New Lesson</div></div>
+            <div class="card-body">
+              <div class="app-form-group"><label class="app-form-label">Course</label>
+                <select class="app-form-select" id="lesson-course">
+                  <option>Rooted: Foundations of Faith</option>
+                  <option>Walking with God</option>
+                  <option>The Mentorship Mandate</option>
+                  <option>Kingdom Leadership</option>
+                </select></div>
+              <div class="app-form-group"><label class="app-form-label">Lesson Title</label><input class="app-form-input" placeholder="e.g. Week 1: Understanding Grace"></div>
+              <div class="app-form-group"><label class="app-form-label">Description</label><textarea class="app-form-textarea" placeholder="Lesson overview and objectives…"></textarea></div>
+              <div class="upload-zone" onclick="this.querySelector('input').click()">
+                <input type="file" accept=".pdf,.mp4,.pptx,.docx">
+                <div class="upload-icon">📁</div>
+                <div class="upload-title">Drop files here or click to browse</div>
+                <div class="upload-sub">Supports PDF, MP4, PPTX, DOCX — max 500MB</div>
+              </div>
+              <div class="form-actions"><button class="btn-submit" onclick="showToast('Lesson uploaded successfully!')">Upload Lesson</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Uploaded Lessons</div></div>
+            <div class="card-body" style="padding:0">
+              <table class="data-table">
+                <thead><tr><th>Lesson</th><th>Course</th><th>Type</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Week 1: Understanding Grace</strong></td><td>Rooted</td><td><span class="badge badge-info">PDF</span></td><td><button class="btn-sm btn-navy">View</button></td></tr>
+                  <tr><td><strong>Week 2: Prayer & Fasting</strong></td><td>Walking with God</td><td><span class="badge badge-warn">Video</span></td><td><button class="btn-sm btn-navy">View</button></td></tr>
+                  <tr><td><strong>Module 1: Foundations</strong></td><td>Mentorship Mandate</td><td><span class="badge badge-success">PPTX</span></td><td><button class="btn-sm btn-navy">View</button></td></tr>
+                  <tr><td><strong>Servant Leadership</strong></td><td>Kingdom Leadership</td><td><span class="badge badge-info">PDF</span></td><td><button class="btn-sm btn-navy">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASSIGNMENTS PAGE -->
+      <div class="page" id="page-assignments">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Assignment Portal</h2><p>Manage and submit course assignments</p></div>
+          <button class="btn-submit" onclick="openModal('modal-add-assignment')">+ Create Assignment</button>
+        </div>
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab(this,'tab-assign-active')">Active</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-assign-submitted')">Submitted</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-assign-graded')">Graded</button>
+        </div>
+        <div class="tab-content active" id="tab-assign-active">
+          <div class="card"><div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>Assignment</th><th>Course</th><th>Due Date</th><th>Submissions</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="assignments-table"></tbody>
+            </table>
+          </div></div>
+        </div>
+        <div class="tab-content" id="tab-assign-submitted">
+          <div class="card"><div class="card-body">
+            <p style="color:var(--slate);font-size:14px">Showing submitted assignments awaiting grading.</p>
+            <div style="margin-top:16px">
+              <div class="announce-item"><div class="announce-dot" style="background:var(--info)"></div><div class="announce-content"><div class="announce-title">Ama Asante — Faith Reflection Essay</div><div class="announce-body">Submitted for "Rooted: Foundations of Faith" · Week 3</div><div class="announce-meta">Submitted 2 hours ago · <button class="btn-sm btn-gold-sm" onclick="showToast('Grade submitted!')">Grade Now</button></div></div></div>
+              <div class="announce-item"><div class="announce-dot" style="background:var(--info)"></div><div class="announce-content"><div class="announce-title">Kwame Darko — Prayer Journal</div><div class="announce-body">Submitted for "Walking with God" · Week 2</div><div class="announce-meta">Submitted 5 hours ago · <button class="btn-sm btn-gold-sm" onclick="showToast('Grade submitted!')">Grade Now</button></div></div></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="tab-content" id="tab-assign-graded">
+          <div class="card"><div class="card-body"><p style="color:var(--slate);font-size:14px">All graded assignments will appear here.</p></div></div>
+        </div>
+      </div>
+
+      <!-- EXAMS PAGE -->
+      <div class="page" id="page-exams">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Exam Management</h2><p>Schedule, create and monitor course examinations</p></div>
+          <button class="btn-submit" onclick="openModal('modal-add-exam')">+ Schedule Exam</button>
+        </div>
+        <div class="exam-grid" id="exams-grid"></div>
+      </div>
+
+      <!-- GRADES PAGE -->
+      <div class="page" id="page-grades">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Grades & GPA Management</h2><p>Academic performance tracking with automatic GPA calculation</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px">
+          <div>
+            <div class="gpa-display">
+              <div class="gpa-value" id="gpa-value">3.72</div>
+              <div class="gpa-label">Cumulative GPA (4.0 Scale)</div>
+              <div class="gpa-class" id="gpa-class">Dean's List · First Class Honours</div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">GPA Calculator</div></div>
+              <div class="card-body">
+                <p style="font-size:13px;color:var(--slate);margin-bottom:14px">Add a grade to recalculate your GPA:</p>
+                <div class="app-form-group"><label class="app-form-label">Course</label><input class="app-form-input" id="gpa-course" placeholder="Course name"></div>
+                <div class="form-row">
+                  <div class="app-form-group"><label class="app-form-label">Score (%)</label><input class="app-form-input" type="number" id="gpa-score" min="0" max="100" placeholder="85"></div>
+                  <div class="app-form-group"><label class="app-form-label">Credit Hours</label><input class="app-form-input" type="number" id="gpa-credits" min="1" max="6" placeholder="3"></div>
+                </div>
+                <button class="btn-submit" style="width:100%" onclick="addGradeEntry()">Add Grade</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Academic Transcript</div><button class="card-action" onclick="showToast('Transcript exported!')">Export PDF</button></div>
+            <div class="card-body" style="padding:0">
+              <table class="data-table">
+                <thead><tr><th>Course</th><th>Credits</th><th>Score</th><th>Grade</th><th>Points</th><th>Status</th></tr></thead>
+                <tbody id="grades-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENTS PAGE -->
+      <div class="page" id="page-announcements">
+        <div class="page-header">
+          <div class="page-header-left"><h2>Announcements & Notice Board</h2><p>Institutional communications and updates</p></div>
+          <button class="btn-submit" onclick="openModal('modal-add-announcement')">+ Post Announcement</button>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Notice Board</div></div>
+            <div class="card-body" id="announcements-list"></div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Upcoming Events</div></div>
+              <div class="card-body" id="events-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT PAGE -->
+      <div class="page" id="page-chat">
+        <div class="page-header"><div class="page-header-left"><h2>Student Chat & Discussion</h2><p>Connect with mentors, peers and faculty</p></div></div>
+        <div class="chat-container">
+          <div class="chat-list">
+            <div class="chat-list-header">Conversations</div>
+            <div class="chat-contact active">
+              <div class="chat-contact-avatar">DO</div>
+              <div class="chat-contact-info"><div class="chat-contact-name">Pastor David Osei</div><div class="chat-contact-last">Your journey is progressing well…</div></div>
+              <div class="chat-contact-time">2m</div>
+            </div>
+            <div class="chat-contact">
+              <div class="chat-contact-avatar">GM</div>
+              <div class="chat-contact-info"><div class="chat-contact-name">Grace Mensah</div><div class="chat-contact-last">Don't forget the assignment due…</div></div>
+              <div class="chat-contact-time">1h</div>
+            </div>
+            <div class="chat-contact">
+              <div class="chat-contact-avatar">JB</div>
+              <div class="chat-contact-info"><div class="chat-contact-name">Elder James Boateng</div><div class="chat-contact-last">Great reflection this week!</div></div>
+              <div class="chat-contact-time">3h</div>
+            </div>
+            <div class="chat-contact">
+              <div class="chat-contact-avatar" style="background:var(--success-bg);color:var(--success)">GR</div>
+              <div class="chat-contact-info"><div class="chat-contact-name">Youth Group Chat</div><div class="chat-contact-last">Ama: See you at the summit!</div></div>
+              <div class="chat-contact-time">1d</div>
+            </div>
+          </div>
+          <div class="chat-main">
+            <div class="chat-header">
+              <div class="chat-contact-avatar">DO</div>
+              <div><div class="chat-header-name">Pastor David Osei</div><div style="font-size:11px;color:var(--success)">● Online</div></div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="msg msg-incoming">Peace be with you! How is your journey with the "Rooted" module going? I saw you completed Week 2 — excellent progress!<div class="msg-time">10:24 AM</div></div>
+              <div class="msg msg-outgoing">Thank you, Pastor! I really enjoyed the section on biblical foundations. The reflection exercises were powerful.<div class="msg-time">10:31 AM</div></div>
+              <div class="msg msg-incoming">Wonderful! Make sure to submit your faith reflection journal by Friday. Do you have any questions about Week 3?<div class="msg-time">10:33 AM</div></div>
+            </div>
+            <div class="chat-input-row">
+              <input class="chat-input" id="chat-input" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg()">
+              <button class="chat-send" onclick="sendMsg()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGISTRATION PAGE -->
+      <div class="page" id="page-registration">
+        <div class="page-header"><div class="page-header-left"><h2>Course Registration</h2><p>Enrol in new courses or manage your current registrations</p></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Available Courses</div></div>
+            <div class="card-body" style="padding:0">
+              <table class="data-table">
+                <thead><tr><th>Course</th><th>Instructor</th><th>Credits</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Rooted: Foundations of Faith</strong><br><span style="font-size:11px;color:var(--slate)">6 Modules · Ages 13–18</span></td><td>Pastor David Osei</td><td>3</td><td><button class="btn-sm btn-success-sm" onclick="showToast('Enrolled in Rooted!')">Enrol</button></td></tr>
+                  <tr><td><strong>Walking with God</strong><br><span style="font-size:11px;color:var(--slate)">8 Modules · Ages 15–25</span></td><td>Grace Mensah</td><td>3</td><td><button class="btn-sm btn-success-sm" onclick="showToast('Enrolled in Walking with God!')">Enrol</button></td></tr>
+                  <tr><td><strong>Identity in Christ</strong><br><span style="font-size:11px;color:var(--slate)">7 Modules · Ages 13–25</span></td><td>Sister Rachel Adu</td><td>2</td><td><button class="btn-sm btn-success-sm" onclick="showToast('Enrolled in Identity in Christ!')">Enrol</button></td></tr>
+                  <tr><td><strong>Kingdom Leadership</strong><br><span style="font-size:11px;color:var(--slate)">12 Modules · Ages 18–25</span></td><td>Elder James Boateng</td><td>4</td><td><button class="btn-sm btn-success-sm" onclick="showToast('Enrolled in Kingdom Leadership!')">Enrol</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">My Registrations</div></div>
+            <div class="card-body" style="padding:0">
+              <table class="data-table">
+                <thead><tr><th>Course</th><th>Status</th><th>Progress</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Rooted: Foundations</strong></td><td><span class="badge badge-success">Active</span></td><td><div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:67%"></div></div></td><td><button class="btn-sm btn-danger-sm" onclick="showToast('Course dropped.')">Drop</button></td></tr>
+                  <tr><td><strong>The Mentorship Mandate</strong></td><td><span class="badge badge-info">Enrolled</span></td><td><div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:20%"></div></div></td><td><button class="btn-sm btn-danger-sm" onclick="showToast('Course dropped.')">Drop</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN PAGE -->
+      <div class="page" id="page-admin">
+        <div class="page-header"><div class="page-header-left"><h2>Admin Control Panel</h2><p>System settings, user management and institutional oversight</p></div></div>
+        <div class="stats-grid" style="margin-bottom:24px">
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon" style="background:#EBF8FF">👥</div><span class="stat-trend up">+12%</span></div><div class="stat-value">262</div><div class="stat-label">Total Users</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon" style="background:#F0FFF4">📚</div><span class="stat-trend up">+3</span></div><div class="stat-value">6</div><div class="stat-label">Active Courses</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon" style="background:#FBF5E6">💰</div><span class="stat-trend up">+8%</span></div><div class="stat-value">$12.4K</div><div class="stat-label">Revenue (MTD)</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon" style="background:#FFF5F5">⚠️</div><span class="stat-trend down">-2</span></div><div class="stat-value">3</div><div class="stat-label">Pending Issues</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">User Role Management</div><button class="card-action" onclick="showToast('Changes saved!')">Save</button></div>
+            <div class="card-body" style="padding:0">
+              <table class="data-table">
+                <thead><tr><th>User</th><th>Current Role</th><th>Change Role</th></tr></thead>
+                <tbody>
+                  <tr><td>bowyah26@gmail.com</td><td><span class="badge badge-gold">Admin</span></td><td><select class="app-form-select" style="width:auto;padding:4px 8px;font-size:12px"><option>Admin</option><option>Faculty</option><option>Student</option></select></td></tr>
+                  <tr><td>faculty@tcmi.org</td><td><span class="badge badge-info">Faculty</span></td><td><select class="app-form-select" style="width:auto;padding:4px 8px;font-size:12px"><option>Faculty</option><option>Admin</option><option>Student</option></select></td></tr>
+                  <tr><td>student@tcmi.org</td><td><span class="badge badge-success">Student</span></td><td><select class="app-form-select" style="width:auto;padding:4px 8px;font-size:12px"><option>Student</option><option>Faculty</option><option>Admin</option></select></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">System Settings</div></div>
+            <div class="card-body">
+              <div class="app-form-group"><label class="app-form-label">Institution Name</label><input class="app-form-input" value="The Cornerstone Mentorship Initiative"></div>
+              <div class="app-form-group"><label class="app-form-label">Contact Email</label><input class="app-form-input" value="info@cornerstonemi.org"></div>
+              <div class="app-form-group"><label class="app-form-label">Academic Year</label><input class="app-form-input" value="2025–2026"></div>
+              <div class="form-actions"><button class="btn-submit" onclick="showToast('Settings saved!')">Save Settings</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end app-content -->
+  </div>
+</div>
+
+<!-- NOTIFICATIONS PANEL -->
+<div class="notif-panel" id="notif-panel">
+  <div class="notif-header">Notifications <button style="border:none;background:none;cursor:pointer;font-size:12px;color:var(--gold)" onclick="closeNotif()">Mark all read</button></div>
+  <div class="notif-item"><div class="notif-dot" style="background:var(--info)"></div><div><div class="notif-text">New assignment submitted by Ama Asante</div><div class="notif-time">2 minutes ago</div></div></div>
+  <div class="notif-item"><div class="notif-dot" style="background:var(--success)"></div><div><div class="notif-text">Kwame Darko completed "Rooted Week 2"</div><div class="notif-time">1 hour ago</div></div></div>
+  <div class="notif-item"><div class="notif-dot" style="background:var(--gold)"></div><div><div class="notif-text">Youth Summit registration is now open</div><div class="notif-time">3 hours ago</div></div></div>
+  <div class="notif-item"><div class="notif-dot" style="background:var(--danger)"></div><div><div class="notif-text">3 assignments overdue — review required</div><div class="notif-time">1 day ago</div></div></div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-add-student" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Add New Student</div><button class="modal-close" onclick="closeModal('modal-add-student')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">First Name</label><input class="app-form-input" placeholder="Ama"></div><div class="app-form-group"><label class="app-form-label">Last Name</label><input class="app-form-input" placeholder="Asante"></div></div>
+      <div class="app-form-group"><label class="app-form-label">Email</label><input class="app-form-input" type="email" placeholder="ama@cornerstonemi.org"></div>
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">Age</label><input class="app-form-input" type="number" placeholder="17"></div><div class="app-form-group"><label class="app-form-label">Track</label><select class="app-form-select"><option>Youth Track</option><option>Mentor Track</option><option>Leadership</option></select></div></div>
+      <div class="app-form-group"><label class="app-form-label">Assign Mentor</label><select class="app-form-select"><option>Pastor David Osei</option><option>Grace Mensah</option><option>Elder James Boateng</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-add-student')">Cancel</button><button class="btn-submit" onclick="showToast('Student added!');closeModal('modal-add-student')">Add Student</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-faculty" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Add Faculty Member</div><button class="modal-close" onclick="closeModal('modal-add-faculty')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">First Name</label><input class="app-form-input"></div><div class="app-form-group"><label class="app-form-label">Last Name</label><input class="app-form-input"></div></div>
+      <div class="app-form-group"><label class="app-form-label">Email</label><input class="app-form-input" type="email"></div>
+      <div class="app-form-group"><label class="app-form-label">Role</label><select class="app-form-select"><option>Instructor</option><option>Mentor</option><option>Coordinator</option></select></div>
+      <div class="app-form-group"><label class="app-form-label">Assigned Courses</label><input class="app-form-input" placeholder="Course names (comma separated)"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-add-faculty')">Cancel</button><button class="btn-submit" onclick="showToast('Faculty added!');closeModal('modal-add-faculty')">Add Faculty</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-course" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Create New Course</div><button class="modal-close" onclick="closeModal('modal-add-course')">✕</button></div>
+    <div class="modal-body">
+      <div class="app-form-group"><label class="app-form-label">Course Title</label><input class="app-form-input" placeholder="e.g. Kingdom Leadership"></div>
+      <div class="app-form-group"><label class="app-form-label">Description</label><textarea class="app-form-textarea" placeholder="Course overview and objectives…"></textarea></div>
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">Track</label><select class="app-form-select"><option>Youth Track</option><option>Mentor Track</option><option>Leadership</option></select></div><div class="app-form-group"><label class="app-form-label">Level</label><select class="app-form-select"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div></div>
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">Duration</label><input class="app-form-input" placeholder="6 weeks"></div><div class="app-form-group"><label class="app-form-label">Price ($)</label><input class="app-form-input" type="number" placeholder="0 for free"></div></div>
+      <div class="app-form-group"><label class="app-form-label">Instructor</label><select class="app-form-select"><option>Pastor David Osei</option><option>Grace Mensah</option><option>Elder James Boateng</option><option>Sister Rachel Adu</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-add-course')">Cancel</button><button class="btn-submit" onclick="showToast('Course created!');closeModal('modal-add-course')">Create Course</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-assignment" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Create Assignment</div><button class="modal-close" onclick="closeModal('modal-add-assignment')">✕</button></div>
+    <div class="modal-body">
+      <div class="app-form-group"><label class="app-form-label">Assignment Title</label><input class="app-form-input" placeholder="Faith Reflection Essay"></div>
+      <div class="app-form-group"><label class="app-form-label">Course</label><select class="app-form-select"><option>Rooted: Foundations of Faith</option><option>Walking with God</option><option>The Mentorship Mandate</option></select></div>
+      <div class="app-form-group"><label class="app-form-label">Instructions</label><textarea class="app-form-textarea" placeholder="Detailed assignment instructions…"></textarea></div>
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">Due Date</label><input class="app-form-input" type="date"></div><div class="app-form-group"><label class="app-form-label">Max Score</label><input class="app-form-input" type="number" value="100"></div></div>
+      <div class="upload-zone" onclick="this.querySelector('input').click()">
+        <input type="file"><div class="upload-icon">📎</div>
+        <div class="upload-title">Attach reference materials (optional)</div>
+        <div class="upload-sub">PDF, DOCX, images</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-add-assignment')">Cancel</button><button class="btn-submit" onclick="showToast('Assignment created!');closeModal('modal-add-assignment')">Create Assignment</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-exam" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Schedule Examination</div><button class="modal-close" onclick="closeModal('modal-add-exam')">✕</button></div>
+    <div class="modal-body">
+      <div class="app-form-group"><label class="app-form-label">Exam Title</label><input class="app-form-input" placeholder="Mid-Term Assessment"></div>
+      <div class="app-form-group"><label class="app-form-label">Course</label><select class="app-form-select"><option>Rooted: Foundations of Faith</option><option>Walking with God</option><option>The Mentorship Mandate</option><option>Kingdom Leadership</option></select></div>
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">Date</label><input class="app-form-input" type="date"></div><div class="app-form-group"><label class="app-form-label">Duration (mins)</label><input class="app-form-input" type="number" value="90"></div></div>
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">Total Marks</label><input class="app-form-input" type="number" value="100"></div><div class="app-form-group"><label class="app-form-label">Pass Mark</label><input class="app-form-input" type="number" value="50"></div></div>
+      <div class="app-form-group"><label class="app-form-label">Instructions</label><textarea class="app-form-textarea" placeholder="Examination instructions and rules…"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-add-exam')">Cancel</button><button class="btn-submit" onclick="showToast('Exam scheduled!');closeModal('modal-add-exam')">Schedule Exam</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-announcement" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Post Announcement</div><button class="modal-close" onclick="closeModal('modal-add-announcement')">✕</button></div>
+    <div class="modal-body">
+      <div class="app-form-group"><label class="app-form-label">Title</label><input class="app-form-input" placeholder="Announcement title"></div>
+      <div class="app-form-group"><label class="app-form-label">Message</label><textarea class="app-form-textarea" placeholder="Announcement content…"></textarea></div>
+      <div class="form-row"><div class="app-form-group"><label class="app-form-label">Category</label><select class="app-form-select"><option>General</option><option>Academic</option><option>Event</option><option>Urgent</option></select></div><div class="app-form-group"><label class="app-form-label">Audience</label><select class="app-form-select"><option>All</option><option>Students Only</option><option>Faculty Only</option></select></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-add-announcement')">Cancel</button><button class="btn-submit" onclick="postAnnouncement()">Post</button></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───
+let currentUser = null;
+let currentRole = 'student';
+let gradesData = [
+  {course:'Rooted: Foundations of Faith', credits:3, score:92, grade:'A', points:4.0},
+  {course:'Walking with God', credits:3, score:85, grade:'B+', points:3.5},
+  {course:'Identity in Christ', credits:2, score:78, grade:'B', points:3.0},
+  {course:'The Mentorship Mandate', credits:3, score:95, grade:'A+', points:4.0},
+];
+
+const ACCOUNTS = {
+  'bowyah26@gmail.com': {password:'admin@tcmi', role:'admin', name:'Administrator', initials:'AD'},
+  'student@tcmi.org': {password:'student123', role:'student', name:'Ama Asante', initials:'AA'},
+  'faculty@tcmi.org': {password:'faculty123', role:'faculty', name:'Grace Mensah', initials:'GM'},
+};
+
+const NAV_MENUS = {
+  admin: [
+    {id:'dashboard', label:'Dashboard', icon:'📊'},
+    {id:'students', label:'Student Management', icon:'👥', section:'Management'},
+    {id:'faculty', label:'Faculty & Mentors', icon:'🎓'},
+    {id:'courses', label:'Course Management', icon:'📚'},
+    {id:'lessons', label:'Lesson Upload', icon:'📤'},
+    {id:'assignments', label:'Assignments', icon:'📝', badge:'3'},
+    {id:'exams', label:'Exam Management', icon:'📋'},
+    {id:'grades', label:'Grades & GPA', icon:'🏆', section:'Academic'},
+    {id:'announcements', label:'Announcements', icon:'📣'},
+    {id:'chat', label:'Messages', icon:'💬', badge:'2'},
+    {id:'registration', label:'Registration', icon:'📌'},
+    {id:'admin', label:'Admin Panel', icon:'⚙️', section:'System'},
+  ],
+  faculty: [
+    {id:'dashboard', label:'Dashboard', icon:'📊'},
+    {id:'courses', label:'My Courses', icon:'📚', section:'Teaching'},
+    {id:'lessons', label:'Upload Lessons', icon:'📤'},
+    {id:'assignments', label:'Assignments', icon:'📝', badge:'5'},
+    {id:'exams', label:'Exams', icon:'📋'},
+    {id:'grades', label:'Grade Book', icon:'🏆', section:'Academic'},
+    {id:'announcements', label:'Announcements', icon:'📣'},
+    {id:'chat', label:'Messages', icon:'💬', badge:'1'},
+    {id:'students', label:'My Students', icon:'👥', section:'People'},
+  ],
+  student: [
+    {id:'dashboard', label:'Dashboard', icon:'📊'},
+    {id:'courses', label:'My Courses', icon:'📚', section:'Academics'},
+    {id:'registration', label:'Course Registration', icon:'📌'},
+    {id:'assignments', label:'Assignments', icon:'📝', badge:'2'},
+    {id:'exams', label:'Upcoming Exams', icon:'📋'},
+    {id:'grades', label:'My Grades & GPA', icon:'🏆'},
+    {id:'announcements', label:'Announcements', icon:'📣', section:'Community'},
+    {id:'chat', label:'Mentor Chat', icon:'💬', badge:'1'},
+  ],
+};
+
+const STUDENTS = [
+  {name:'Ama Asante', id:'STU001', courses:3, gpa:3.72, status:'Active'},
+  {name:'Kwame Darko', id:'STU002', courses:2, gpa:3.45, status:'Active'},
+  {name:'Tobenna Okeke', id:'STU003', courses:1, gpa:2.90, status:'Active'},
+  {name:'Ruth Owusu', id:'STU004', courses:3, gpa:3.80, status:'Active'},
+  {name:'Samuel Mensah', id:'STU005', courses:2, gpa:3.10, status:'Inactive'},
+];
+const FACULTY = [
+  {name:'Pastor David Osei', role:'Director & Instructor', courses:3, students:87},
+  {name:'Grace Mensah', role:'Programme Coordinator', courses:2, students:54},
+  {name:'Elder James Boateng', role:'Mentor Lead', courses:2, students:63},
+  {name:'Sister Rachel Adu', role:'Youth Outreach Lead', courses:1, students:48},
+];
+const COURSES = [
+  {emoji:'🌱', title:'Rooted: Foundations of Faith', track:'Youth Track', level:'Beginner', enrolled:87, modules:6, progress:67, color:'#EBF8FF'},
+  {emoji:'🙏', title:'Walking with God', track:'Youth Track', level:'Intermediate', enrolled:54, modules:8, progress:42, color:'#F0FFF4'},
+  {emoji:'🤝', title:'The Mentorship Mandate', track:'Mentor Track', level:'Intermediate', enrolled:32, modules:10, progress:20, color:'#FBF5E6'},
+  {emoji:'👑', title:'Kingdom Leadership', track:'Leadership', level:'Advanced', enrolled:28, modules:12, progress:8, color:'#FFF5F5'},
+  {emoji:'🆔', title:'Identity in Christ', track:'Youth Track', level:'Intermediate', enrolled:61, modules:7, progress:55, color:'#F5F0FF'},
+  {emoji:'📖', title:'Deep Discipleship', track:'Mentor Track', level:'Advanced', enrolled:19, modules:9, progress:33, color:'#F0F8FF'},
+];
+const EXAMS = [
+  {title:'Rooted Mid-Term', course:'Rooted: Foundations of Faith', date:'2026-06-15', time:'10:00 AM', duration:60, total:50, status:'upcoming'},
+  {title:'Walking with God Final', course:'Walking with God', date:'2026-06-28', time:'2:00 PM', duration:90, total:100, status:'upcoming'},
+  {title:'Identity Assessment', course:'Identity in Christ', date:'2026-07-10', time:'9:00 AM', duration:45, total:40, status:'upcoming'},
+  {title:'Leadership Capstone', course:'Kingdom Leadership', date:'2026-08-05', time:'10:00 AM', duration:120, total:100, status:'upcoming'},
+];
+const ASSIGNMENTS = [
+  {title:'Faith Reflection Essay', course:'Rooted', due:'2026-06-14', submissions:'12/20', status:'active'},
+  {title:'Prayer Journal — Week 2', course:'Walking with God', due:'2026-06-18', submissions:'8/15', status:'active'},
+  {title:'Mentorship Case Study', course:'Mentorship Mandate', due:'2026-06-25', submissions:'5/12', status:'active'},
+  {title:'Leadership Vision Statement', course:'Kingdom Leadership', due:'2026-07-02', submissions:'3/10', status:'active'},
+];
+const ANNOUNCEMENTS_DATA = [
+  {color:'var(--gold)', title:'2026 Cohort Now Open', body:'Applications for the 2026 mentorship cohort are officially open. Encourage eligible youth to apply before July 31st. Space is limited to 50 new participants.', by:'Pastor David Osei', time:'2 hours ago'},
+  {color:'var(--info)', title:'Mentor Training Day — June 28', body:'All mentors must attend the mandatory orientation and training day at The Cornerstone Centre. Session runs from 10:00 AM to 3:00 PM.', by:'Grace Mensah', time:'1 day ago'},
+  {color:'var(--success)', title:'Youth Summit 2026 — Registration Open', body:'Register now for the Cornerstone Youth Summit on June 14th at Grace Community Church. Free entry for all participants aged 13–25.', by:'Sister Rachel Adu', time:'3 days ago'},
+  {color:'var(--danger)', title:'Assignment Submission Reminder', body:'Reminder: Faith Reflection Essays are due this Friday. Students who have not submitted should contact their mentor immediately.', by:'Elder James Boateng', time:'5 days ago'},
+];
+const EVENTS_DATA = [
+  {day:'14', mon:'Jun', title:'Youth Summit 2026', meta:'Grace Community Church · 9:00 AM'},
+  {day:'28', mon:'Jun', title:'Mentor Training Day', meta:'The Cornerstone Centre · 10:00 AM'},
+  {day:'19', mon:'Jul', title:'Night of Worship', meta:'Calvary Chapel · 6:00 PM'},
+  {day:'02', mon:'Aug', title:'Young Leaders Weekend', meta:'Riverside Retreat · Fri–Sun'},
+];
+
+// ─── NAVIGATION ───
+function showLanding() { switchView('view-landing'); }
+function showLogin() { switchView('view-login'); }
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function setRole(role, btn) {
+  currentRole = role;
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-pass').value = '';
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-err');
+  const account = ACCOUNTS[email];
+  if(account && account.password === pass) {
+    err.style.display='none';
+    currentUser = {...account, email};
+    initApp(currentUser);
+    document.getElementById('view-app').style.display='flex';
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-app').classList.add('active');
+  } else {
+    err.style.display='block';
+  }
+}
+function doLogout() {
+  currentUser = null;
+  switchView('view-landing');
+  document.getElementById('view-app').style.display='none';
+}
+
+function initApp(user) {
+  document.getElementById('sb-avatar').textContent = user.initials;
+  document.getElementById('sb-name').textContent = user.name;
+  document.getElementById('sb-role').textContent = user.role.charAt(0).toUpperCase()+user.role.slice(1);
+  document.getElementById('topbar-avatar').textContent = user.initials;
+  document.getElementById('welcome-msg').textContent = 'Welcome back, ' + user.name.split(' ')[0] + '!';
+  document.getElementById('welcome-sub').textContent = user.role === 'admin'
+    ? 'Here\'s your institutional overview for today.'
+    : user.role === 'faculty'
+    ? 'Review your teaching dashboard and pending tasks.'
+    : 'Track your spiritual growth and academic progress.';
+  buildSidebar(user.role);
+  buildDashboard(user.role);
+  buildStudentsTable();
+  buildFacultyTable();
+  buildCoursesGrid();
+  buildExamsGrid();
+  buildAssignmentsTable();
+  buildGradesTable();
+  buildAnnouncements();
+  navTo('dashboard');
+}
+
+function buildSidebar(role) {
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+  const items = NAV_MENUS[role] || NAV_MENUS.admin;
+  items.forEach(item => {
+    if(item.section) {
+      const lbl = document.createElement('div');
+      lbl.className = 'sidebar-section-label'; lbl.textContent = item.section;
+      nav.appendChild(lbl);
+    }
+    const btn = document.createElement('button');
+    btn.className = 'nav-item'; btn.id = 'nav-' + item.id;
+    btn.innerHTML = `<span class="nav-icon">${item.icon}</span><span>${item.label}</span>${item.badge ? `<span class="nav-badge">${item.badge}</span>` : ''}`;
+    btn.onclick = () => navTo(item.id);
+    nav.appendChild(btn);
+  });
+}
+
+function navTo(id) {
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const navBtn = document.getElementById('nav-'+id);
+  if(navBtn) navBtn.classList.add('active');
+  const page = document.getElementById('page-'+id);
+  if(page) page.classList.add('active');
+  const labels = {
+    dashboard:'Dashboard', students:'Student Management', faculty:'Faculty & Mentors',
+    courses:'Course Management', lessons:'Lesson Upload', assignments:'Assignment Portal',
+    exams:'Exam Management', grades:'Grades & GPA', announcements:'Announcements',
+    chat:'Messages', registration:'Course Registration', admin:'Admin Panel'
+  };
+  document.getElementById('topbar-title').textContent = labels[id] || 'TCMI';
+  closeNotif();
+}
+
+// ─── DASHBOARD BUILD ───
+function buildDashboard(role) {
+  const statsEl = document.getElementById('dash-stats');
+  const adminStats = [
+    {icon:'👥', label:'Total Students', value:'250', trend:'+12', up:true, color:'#EBF8FF'},
+    {icon:'🎓', label:'Active Faculty', value:'8', trend:'+2', up:true, color:'#F0FFF4'},
+    {icon:'📚', label:'Active Courses', value:'6', trend:'+1', up:true, color:'#FBF5E6'},
+    {icon:'📝', label:'Pending Reviews', value:'14', trend:'-3', up:false, color:'#FFF5F5'},
+  ];
+  const studentStats = [
+    {icon:'📚', label:'Enrolled Courses', value:'3', trend:'', up:true, color:'#EBF8FF'},
+    {icon:'🏆', label:'Current GPA', value:'3.72', trend:'+0.1', up:true, color:'#FBF5E6'},
+    {icon:'✅', label:'Assignments Done', value:'8/10', trend:'', up:true, color:'#F0FFF4'},
+    {icon:'📅', label:'Sessions Attended', value:'12', trend:'+2', up:true, color:'#F5F0FF'},
+  ];
+  const stats = role === 'student' ? studentStats : adminStats;
+  statsEl.innerHTML = stats.map(s=>`
+    <div class="stat-card">
+      <div class="stat-card-top">
+        <div class="stat-icon" style="background:${s.color}">${s.icon}</div>
+        ${s.trend ? `<span class="stat-trend ${s.up?'up':'down'}">${s.up?'↑':'↓'} ${s.trend}</span>` : ''}
+      </div>
+      <div class="stat-value">${s.value}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>`).join('');
+
+  document.getElementById('dash-activity').innerHTML = [
+    {user:'Ama Asante',action:'Submitted Assignment',course:'Rooted',time:'2m',status:'success',sl:'Submitted'},
+    {user:'Kwame Darko',action:'Completed Module',course:'Walking w/ God',time:'1h',status:'info',sl:'Completed'},
+    {user:'Elder James B.',action:'Uploaded Lesson',course:'Mentorship Mandate',time:'3h',status:'gold',sl:'Uploaded'},
+    {user:'Tobenna Okeke',action:'Started Exam',course:'Identity in Christ',time:'5h',status:'warn',sl:'In Progress'},
+    {user:'Ruth Owusu',action:'Posted in Chat',course:'Youth Group',time:'1d',status:'info',sl:'Active'},
+  ].map(r=>`<tr><td><strong>${r.user}</strong></td><td>${r.action}</td><td>${r.course}</td><td style="color:var(--slate-light);font-size:12px">${r.time} ago</td><td><span class="badge badge-${r.status==='gold'?'gold':r.status==='success'?'success':r.status==='warn'?'warn':'info'}">${r.sl}</span></td></tr>`).join('');
+
+  const qa = document.getElementById('quick-actions');
+  const actions = role==='admin'
+    ? [['+ Add Student','modal-add-student','btn-navy'],['+ New Course','modal-add-course','btn-gold-sm'],['📣 Announce','modal-add-announcement','btn-success-sm'],['📋 Schedule Exam','modal-add-exam','btn-info']]
+    : role==='faculty'
+    ? [['📤 Upload Lesson','lessons','page'],['📝 Create Assignment','modal-add-assignment','modal'],['📋 Schedule Exam','modal-add-exam','modal'],['📊 View Grades','grades','page']]
+    : [['📚 Register Course','registration','page'],['📝 Submit Assignment','assignments','page'],['💬 Message Mentor','chat','page'],['🏆 View Grades','grades','page']];
+  qa.innerHTML = actions.map(([lbl,target,cls])=>`<button class="btn-sm ${cls.includes('btn')?cls:'btn-navy'}" style="width:100%;padding:10px;text-align:left;font-size:13px" onclick="${target.startsWith('modal-')?`openModal('${target}')`:`navTo('${target}')`}">${lbl}</button>`).join('');
+
+  const ev = document.getElementById('dash-events');
+  ev.innerHTML = EVENTS_DATA.map(e=>`<div style="background:var(--cream);border-radius:10px;padding:16px;border:1px solid var(--border)"><div style="font-size:11px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">${e.mon}</div><div style="font-family:var(--font-serif);font-size:22px;color:var(--navy);font-weight:700">${e.day}</div><div style="font-size:13px;font-weight:600;color:var(--navy);margin-top:6px">${e.title}</div><div style="font-size:11px;color:var(--slate);margin-top:3px">${e.meta}</div></div>`).join('');
+}
+
+function buildStudentsTable() {
+  document.getElementById('students-table').innerHTML = STUDENTS.map(s=>`
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">${s.initials||s.name.split(' ').map(n=>n[0]).join('')}</div><strong>${s.name}</strong></div></td>
+      <td style="font-family:var(--font-mono);font-size:12px;color:var(--slate)">${s.id}</td>
+      <td>${s.courses}</td>
+      <td><strong style="color:${s.gpa>=3.5?'var(--success)':s.gpa>=3.0?'var(--info)':'var(--warn)'}">${s.gpa}</strong></td>
+      <td><span class="badge badge-${s.status==='Active'?'success':'danger'}">${s.status}</span></td>
+      <td style="display:flex;gap:6px"><button class="btn-sm btn-gold-sm">View</button><button class="btn-sm btn-danger-sm" onclick="showToast('Student removed.')">Remove</button></td>
+    </tr>`).join('');
+}
+function buildFacultyTable() {
+  document.getElementById('faculty-table').innerHTML = FACULTY.map(f=>`
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,0.15);border:1.5px solid var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">${f.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div><strong>${f.name}</strong></div></td>
+      <td style="font-size:13px;color:var(--slate)">${f.role}</td>
+      <td>${f.courses} courses</td>
+      <td>${f.students} students</td>
+      <td><span class="badge badge-success">Active</span></td>
+      <td><button class="btn-sm btn-gold-sm">Profile</button></td>
+    </tr>`).join('');
+}
+function buildCoursesGrid() {
+  document.getElementById('courses-grid').innerHTML = COURSES.map(c=>`
+    <div class="course-app-card">
+      <div class="course-app-banner" style="background:${c.color}">${c.emoji}</div>
+      <div class="course-app-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+          <span class="badge badge-info" style="font-size:10px">${c.level}</span>
+          <span style="font-size:11px;color:var(--slate)">${c.enrolled} enrolled</span>
+        </div>
+        <div class="course-app-title">${c.title}</div>
+        <div class="course-app-meta">📚 ${c.modules} Modules · ${c.track}</div>
+        <div class="course-app-progress">
+          <div class="course-app-progress-label"><span>Progress</span><span>${c.progress}%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${c.progress}%"></div></div>
+        </div>
+        <div class="course-app-actions">
+          <button class="btn-sm btn-navy" style="flex:1" onclick="showToast('Opening ${c.title}...')">Open Course</button>
+          <button class="btn-sm btn-gold-sm" onclick="showToast('Editing ${c.title}...')">Edit</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function buildExamsGrid() {
+  document.getElementById('exams-grid').innerHTML = EXAMS.map(e=>`
+    <div class="exam-card">
+      <div class="exam-card-header">
+        <div class="exam-title">${e.title}</div>
+        <span class="badge badge-warn">Upcoming</span>
+      </div>
+      <div class="exam-info">
+        📚 Course: <span>${e.course}</span><br>
+        📅 Date: <span>${e.date}</span><br>
+        🕐 Time: <span>${e.time}</span><br>
+        ⏱ Duration: <span>${e.duration} minutes</span><br>
+        🏆 Total Marks: <span>${e.total}</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn-sm btn-navy" style="flex:1" onclick="showToast('Starting exam...')">Start Exam</button>
+        <button class="btn-sm btn-gold-sm" onclick="showToast('Exam edited!')">Edit</button>
+      </div>
+    </div>`).join('');
+}
+function buildAssignmentsTable() {
+  document.getElementById('assignments-table').innerHTML = ASSIGNMENTS.map(a=>`
+    <tr>
+      <td><strong>${a.title}</strong></td>
+      <td>${a.course}</td>
+      <td style="font-size:13px;color:var(--slate)">${a.due}</td>
+      <td>${a.submissions}</td>
+      <td><span class="badge badge-info">Active</span></td>
+      <td style="display:flex;gap:6px">
+        <button class="btn-sm btn-navy" onclick="showToast('Viewing submissions...')">View</button>
+        <button class="btn-sm btn-gold-sm" onclick="showToast('Grading...')">Grade</button>
+      </td>
+    </tr>`).join('');
+}
+function calcGPA() {
+  let totalPoints = 0, totalCredits = 0;
+  gradesData.forEach(g=>{totalPoints+=g.points*g.credits;totalCredits+=g.credits;});
+  return totalCredits ? (totalPoints/totalCredits).toFixed(2) : '0.00';
+}
+function getGradeClass(gpa) {
+  if(gpa>=3.7) return 'Dean\'s List · First Class Honours';
+  if(gpa>=3.3) return 'Second Class Upper';
+  if(gpa>=3.0) return 'Second Class Lower';
+  if(gpa>=2.0) return 'Third Class';
+  return 'Academic Probation';
+}
+function scoreToGrade(score) {
+  if(score>=95) return {grade:'A+',points:4.0};
+  if(score>=90) return {grade:'A',points:4.0};
+  if(score>=85) return {grade:'B+',points:3.5};
+  if(score>=80) return {grade:'B',points:3.0};
+  if(score>=75) return {grade:'C+',points:2.5};
+  if(score>=70) return {grade:'C',points:2.0};
+  if(score>=60) return {grade:'D',points:1.0};
+  return {grade:'F',points:0.0};
+}
+function buildGradesTable() {
+  const tbody = document.getElementById('grades-table');
+  tbody.innerHTML = gradesData.map(g=>{
+    const glc = g.grade.startsWith('A')?'grade-a':g.grade.startsWith('B')?'grade-b':g.grade.startsWith('C')?'grade-c':'grade-f';
+    return `<tr>
+      <td><strong>${g.course}</strong></td>
+      <td>${g.credits}</td>
+      <td>${g.score}%</td>
+      <td><span class="grade-letter ${glc}">${g.grade}</span></td>
+      <td>${g.points.toFixed(1)}</td>
+      <td><span class="badge badge-success">Passed</span></td>
+    </tr>`;
+  }).join('');
+  const gpa = calcGPA();
+  document.getElementById('gpa-value').textContent = gpa;
+  document.getElementById('gpa-class').textContent = getGradeClass(parseFloat(gpa));
+}
+function addGradeEntry() {
+  const course = document.getElementById('gpa-course').value.trim();
+  const score = parseInt(document.getElementById('gpa-score').value);
+  const credits = parseInt(document.getElementById('gpa-credits').value);
+  if(!course || isNaN(score) || isNaN(credits)) { showToast('Please fill in all fields.'); return; }
+  const {grade,points} = scoreToGrade(score);
+  gradesData.push({course,credits,score,grade,points});
+  buildGradesTable();
+  document.getElementById('gpa-course').value='';
+  document.getElementById('gpa-score').value='';
+  document.getElementById('gpa-credits').value='';
+  showToast('Grade added! GPA recalculated.');
+}
+function buildAnnouncements() {
+  document.getElementById('announcements-list').innerHTML = ANNOUNCEMENTS_DATA.map(a=>`
+    <div class="announce-item">
+      <div class="announce-dot" style="background:${a.color}"></div>
+      <div class="announce-content">
+        <div class="announce-title">${a.title}</div>
+        <div class="announce-body">${a.body}</div>
+        <div class="announce-meta">Posted by ${a.by} · ${a.time}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('events-list').innerHTML = EVENTS_DATA.map(e=>`
+    <div class="event-card">
+      <div class="event-date"><div class="eday">${e.day}</div><div class="emon">${e.mon}</div></div>
+      <div class="event-info"><h4>${e.title}</h4><p class="event-meta">${e.meta}</p></div>
+    </div>`).join('');
+}
+
+// ─── CHAT ───
+function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg msg-outgoing';
+  div.innerHTML = text + '<div class="msg-time">Just now</div>';
+  msgs.appendChild(div);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(()=>{
+    const reply = document.createElement('div');
+    reply.className = 'msg msg-incoming';
+    reply.innerHTML = 'Thank you for sharing that. I\'ll keep that in prayer. God bless you! 🙏<div class="msg-time">Just now</div>';
+    msgs.appendChild(reply);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+}
+
+// ─── TABS ───
+function switchTab(btn, contentId) {
+  const parent = btn.closest('.tab-nav');
+  parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const container = parent.nextElementSibling;
+  let el = container;
+  while(el) {
+    if(el.classList && el.classList.contains('tab-content')) el.classList.remove('active');
+    el = el.nextElementSibling;
+  }
+  document.getElementById(contentId).classList.add('active');
+}
+
+// ─── MODALS ───
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ─── NOTIFICATIONS ───
+function toggleNotif() { document.getElementById('notif-panel').classList.toggle('open'); }
+function closeNotif() { document.getElementById('notif-panel').classList.remove('open'); }
+
+// ─── ANNOUNCEMENTS POST ───
+function postAnnouncement() {
+  showToast('Announcement posted to all users!');
+  closeModal('modal-add-announcement');
+}
+
+// init
+document.querySelectorAll('.view').forEach(v=>{if(v.id!=='view-landing')v.style.display='none'});
+document.getElementById('view-landing').style.display='block';
+</script>
+</body>
+</html>
